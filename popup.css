@@ -1,0 +1,236 @@
+:root {
+  --bg: #080D0B;
+  --panel: #101713;
+  --panel-elev: #151E18;
+  --divider: #1D2821;
+  --border: #29372F;
+  --border-hover: #3D5245;
+  --text: #E5EDE7;
+  --text-sec: #91A096;
+  --text-dim: #5C6B61;
+  --accent: #A8D5B5;
+  --ok: #83C995;
+  --warn: #D9B46C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.deck {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--panel-elev);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.badge {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+.badge--ok {
+  color: var(--ok);
+  border-color: rgba(131, 201, 149, 0.4);
+  background: rgba(131, 201, 149, 0.08);
+}
+
+.badge--warn {
+  color: var(--warn);
+  border-color: rgba(217, 180, 108, 0.4);
+  background: rgba(217, 180, 108, 0.08);
+}
+
+.badge--dim {
+  color: var(--text-sec);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 10px;
+}
+
+.panel-title {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.readout-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.label {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-sec);
+}
+
+.rate-value {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#rate-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.range-marks {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.btn,
+.preset-btn {
+  background: var(--panel-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 6px 4px;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.btn:hover,
+.preset-btn:hover {
+  border-color: var(--border-hover);
+  background: #1A261E;
+}
+
+.btn--accent,
+.preset-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(168, 213, 181, 0.12);
+  font-weight: 600;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: var(--text-sec);
+  cursor: pointer;
+  border-bottom: 1px solid var(--divider);
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.toggle-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.deck-footer {
+  padding: 6px 8px;
+  background: var(--panel-elev);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.keys {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+code {
+  color: var(--text-sec);
+  background: var(--bg);
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}

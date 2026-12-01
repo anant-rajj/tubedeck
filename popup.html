@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeDeck</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="deck">
+    <header class="deck-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="TubeDeck" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">TUBEDECK</span>
+          <span class="brand-sub">01 // PLAYBACK_SPEED</span>
+        </div>
+      </div>
+      <span id="status-badge" class="badge badge--dim">[INIT]</span>
+    </header>
+
+    <section class="panel readout-panel">
+      <div class="readout-top">
+        <span class="label">PLAYBACK RATE</span>
+        <span id="rate-display" class="rate-value">1.00x</span>
+      </div>
+      <input
+        id="rate-slider"
+        type="range"
+        min="0.10"
+        max="8.00"
+        step="0.05"
+        value="1.00"
+        aria-label="Playback Speed"
+      />
+      <div class="range-marks">
+        <span>0.10x</span>
+        <span>1.00x</span>
+        <span>4.00x</span>
+        <span>8.00x</span>
+      </div>
+
+      <div class="step-row">
+        <button class="btn" data-delta="-0.25">-0.25</button>
+        <button class="btn" data-delta="-0.05">-0.05</button>
+        <button id="reset-btn" class="btn btn--accent">1.00x</button>
+        <button class="btn" data-delta="0.05">+0.05</button>
+        <button class="btn" data-delta="0.25">+0.25</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">PRESETS</div>
+      <div class="preset-grid">
+        <button class="preset-btn" data-rate="0.25">0.25x</button>
+        <button class="preset-btn" data-rate="0.50">0.50x</button>
+        <button class="preset-btn" data-rate="0.75">0.75x</button>
+        <button class="preset-btn" data-rate="1.00">1.00x</button>
+        <button class="preset-btn" data-rate="1.50">1.50x</button>
+        <button class="preset-btn" data-rate="2.00">2.00x</button>
+        <button class="preset-btn" data-rate="3.00">3.00x</button>
+        <button class="preset-btn" data-rate="4.00">4.00x</button>
+        <button class="preset-btn" data-rate="6.00">6.00x</button>
+        <button class="preset-btn" data-rate="8.00">8.00x</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">OPTIONS</div>
+      <label class="toggle-row">
+        <span>Persist across videos</span>
+        <input id="opt-remember" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Preserve audio pitch</span>
+        <input id="opt-pitch" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>On-player HUD bezel</span>
+        <input id="opt-hud" type="checkbox" checked />
+      </label>
+    </section>
+
+    <footer class="deck-footer">
+      <span class="keys"><code>[</code> <code>]</code> +/-0.25x &middot; <code>Shift</code> +/-0.05x &middot; <code>\</code> toggle 1x</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

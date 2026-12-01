@@ -1,0 +1,55 @@
+/* TubeDeck On-Player HUD Bezel */
+#tubedeck-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483640;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(8, 13, 11, 0.92);
+  border: 1px solid #29372F;
+  border-radius: 2px;
+  color: #E5EDE7;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+#tubedeck-hud.tubedeck-hud--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#tubedeck-hud .tubedeck-hud-tag {
+  color: #91A096;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+#tubedeck-hud .tubedeck-hud-rate {
+  color: #A8D5B5;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+#tubedeck-hud .tubedeck-hud-bar {
+  width: 44px;
+  height: 3px;
+  background: #1D2821;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+#tubedeck-hud .tubedeck-hud-fill {
+  height: 100%;
+  background: #A8D5B5;
+  transition: width 120ms ease-out;
+}
